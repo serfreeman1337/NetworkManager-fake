@@ -288,6 +288,9 @@ void Netlink::handleNetlinkLink(nlmsghdr *nlh) {
         // qDebug() << "IFLA_MTU:" << *reinterpret_cast<uint32_t *>(RTA_DATA(rta));
         link->setMtu(*reinterpret_cast<quint32 *>(RTA_DATA(rta)));
         break;
+      case IFLA_MASTER:
+        link->setMaster(*reinterpret_cast<quint32 *>(RTA_DATA(rta)));
+        break;
       // case IFLA_OPERSTATE:
       //   qDebug() << "IFLA_OPERSTATE:" << *reinterpret_cast<quint8 *>(RTA_DATA(rta));
       //   break;

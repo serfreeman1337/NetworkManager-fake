@@ -99,6 +99,7 @@ class Link : public QObject {
   const QString &name() const;
   uint flags() const;
   int mtu() const;
+  int master() const;
   bool carrier() const;
   const char* hwAddress() const;
   const char* permHwAddress() const;
@@ -110,6 +111,7 @@ class Link : public QObject {
   void setFlags(const uint flags);
   void setName(const QString &name);
   void setMtu(const int mtu);
+  void setMaster(const int master);
   void setCarrier(const bool carrier);
   void setHwAddress(const char hwAddress[6]);
   void setPermHwAddress(const char permHwAddress[6]);
@@ -138,6 +140,7 @@ class Link : public QObject {
   uint m_flags;
   QString m_name;
   int m_mtu;
+  int m_master;
   bool m_carrier;
   char m_hwAddress[6];
   char m_permHwAddress[6];

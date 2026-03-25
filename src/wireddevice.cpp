@@ -45,6 +45,11 @@ void WiredDevice::disconnect(const QDBusMessage &request) {
 void WiredDevice::updateState() {
   if (link()->flags() & IFF_RUNNING) {
     if (m_state != NM_DEVICE_STATE_IP_CONFIG && m_state != NM_DEVICE_STATE_ACTIVATED) {
+      if (link()->master()) {
+        setState(NM_DEVICE_STATE_ACTIVATED);
+        return;
+      }
+
       setState(NM_DEVICE_STATE_IP_CONFIG);
       updateIpState();
     }

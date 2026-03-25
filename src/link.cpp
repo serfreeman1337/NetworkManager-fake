@@ -6,6 +6,8 @@ Link::Link(const int index, QObject *parent)
     : m_index{index},
       m_flags{0},
       m_mtu{0},
+      m_master{0},
+      m_carrier{false},
       m_hwAddress{0},
       m_permHwAddress{0},
       QObject(parent) {
@@ -16,6 +18,7 @@ int Link::index() const { return m_index; };
 const QString &Link::name() const { return m_name; };
 uint Link::flags() const { return m_flags; };
 int Link::mtu() const { return m_mtu; }
+int Link::master() const { return m_master; }
 bool Link::carrier() const { return m_carrier; }
 const char* Link::hwAddress() const { return m_hwAddress; }
 const char* Link::permHwAddress() const { return m_permHwAddress; }
@@ -35,6 +38,7 @@ void Link::setFlags(const uint flags) {
 }
 
 void Link::setMtu(const int mtu) { m_mtu = mtu; }
+void Link::setMaster(const int master) { m_master = master; }
 
 void Link::setCarrier(const bool carrier) {
   if (carrier == m_carrier) return;
