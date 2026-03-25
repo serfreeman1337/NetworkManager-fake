@@ -6,11 +6,12 @@
 
 #include "dbus.h"
 #include "propertieschanged.h"
+#include "link.h"
 #include "device.h"
 #include "activeconnection.h"
 
 DefaultConnection::DefaultConnection(Device *device)
-    : Connection(device->ipInterface(), device->ipInterface(), QLatin1StringView("802-3-ethernet"), device) {
+    : Connection(QString::number(device->link()->index()), device->ipInterface(), QLatin1StringView("802-3-ethernet"), device) {
   connect(device, &Device::StateChanged, this, &DefaultConnection::updateActiveConnection);
   updateActiveConnection(device->state());
 }

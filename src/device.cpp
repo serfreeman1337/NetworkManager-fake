@@ -30,7 +30,7 @@ Device::Device(const uint deviceType, Link *link)
       // m_ip6Connectivity{0},
       // m_interfaceFlags{0},
       QObject(link) {
-  setObjectName(QLatin1StringView("/org/freedesktop/NetworkManager/Devices/") + link->name());
+  setObjectName(QLatin1StringView("/org/freedesktop/NetworkManager/Devices/") + QString::number(link->index()));
 
   connect(link, &Link::ipv4AddressesChanged, this, &Device::onIp4Changed);
   connect(link, &Link::ipv6AddressesChanged, this, &Device::onIp6Changed);

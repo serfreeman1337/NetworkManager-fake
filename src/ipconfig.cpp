@@ -49,7 +49,7 @@ QList<QVariantMap> routeData(const QList<T> &routes) {
 };
 
 IP4Config::IP4Config(Device *device) : QObject(device) {
-  setObjectName(QLatin1StringView("/org/freedesktop/NetworkManager/IP4Config/") + device->ipInterface());
+  setObjectName(QLatin1StringView("/org/freedesktop/NetworkManager/IP4Config/") + QString::number(device->link()->index()));
   connect(device->link(), &Link::ipv4AddressesChanged, this, &IP4Config::addressDataChanged);
   connect(device->link(), &Link::ipv4RoutesChanged, this, &IP4Config::routeDataChanged);
 };
@@ -72,7 +72,7 @@ void IP4Config::setNameservers(const QList<uint> &nameservers) {
 Device* IP4Config::device() const { return qobject_cast<Device *>(parent()); }
 
 IP6Config::IP6Config(Device *device) : QObject(device) {
-  setObjectName(QLatin1StringView("/org/freedesktop/NetworkManager/IP6Config/") + device->ipInterface());
+  setObjectName(QLatin1StringView("/org/freedesktop/NetworkManager/IP6Config/") + QString::number(device->link()->index()));
   connect(device->link(), &Link::ipv6AddressesChanged, this, &IP6Config::addressDataChanged);
   connect(device->link(), &Link::ipv6RoutesChanged, this, &IP6Config::routeDataChanged);
 };
